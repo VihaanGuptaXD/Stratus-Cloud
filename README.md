@@ -1,6 +1,6 @@
 # Stratus for Telegram
 
-Stratus GUI + the FLAC Telegram Sync engine, as one Windows desktop app.
+Unlimited Cloud Storage for Files using Telegram Private Channel
 
 ## Run (no tools needed)
 **Install:** run `Stratus-Setup-x64.exe`. It installs for your user, adds shortcuts, and can be removed from Windows Settings.
