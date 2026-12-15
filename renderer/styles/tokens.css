@@ -1,0 +1,96 @@
+/* Design tokens — dark, restrained, Apple/Linear-inspired.
+   Surfaces step up in lightness; borders are hairlines; the accent is used sparingly. */
+:root {
+  color-scheme: light dark;
+
+  --ink: 255, 255, 255;
+  --bg-app: #161616;
+  --bg-sidebar: #1b1b1b;
+  --bg-surface: #1e1e1e;
+  --bg-elevated: #222222;
+  --text-primary: #ececec;
+  --text-secondary: #a8a8a8;
+  --text-tertiary: #7a7a7a;
+  --accent: #6b93d6;
+  --accent-hover: #82a5de;
+  --on-accent: #101418;
+  --danger: #e5675f;
+  --success: #5fb87a;
+  --warning: #d9a449;
+
+  --bg-hover: rgba(var(--ink), 0.045);
+  --bg-active: rgba(var(--ink), 0.08);
+  --bg-selected: rgba(var(--ink), 0.09);
+  --bg-selected-strong: rgba(var(--ink), 0.14);
+  --border-subtle: rgba(var(--ink), 0.07);
+  --border-default: rgba(var(--ink), 0.11);
+  --border-strong: rgba(var(--ink), 0.2);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+
+  /* One neutral for every file kind: the icon shape says what it is. */
+  --k-folder: var(--text-secondary);
+  --k-image: var(--text-tertiary);
+  --k-video: var(--text-tertiary);
+  --k-audio: var(--text-tertiary);
+  --k-pdf: var(--text-tertiary);
+  --k-doc: var(--text-tertiary);
+  --k-sheet: var(--text-tertiary);
+  --k-slides: var(--text-tertiary);
+  --k-code: var(--text-tertiary);
+  --k-archive: var(--text-tertiary);
+  --k-other: var(--text-tertiary);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 7px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+
+  --shadow-menu: 0 4px 14px rgba(0, 0, 0, 0.16);
+  --shadow-panel: 0 8px 28px rgba(0, 0, 0, 0.22);
+
+  --sidebar-width: 252px;
+  --details-width: 324px;
+  --toolbar-height: 56px;
+
+  /* Motion. Panels use an iOS-style settle curve; small UI uses a quick ease-out. */
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ink: 0, 0, 0;
+    --bg-app: #ffffff;
+    --bg-sidebar: #f6f6f5;
+    --bg-surface: #fafafa;
+    --bg-elevated: #ffffff;
+    --text-primary: #1c1c1c;
+    --text-secondary: #555555;
+    --text-tertiary: #858585;
+    --accent: #2f5fa8;
+    --accent-hover: #274f8c;
+    --on-accent: #ffffff;
+    --danger: #c0392f;
+    --success: #2e7d4a;
+    --warning: #9a6b12;
+  }
+}

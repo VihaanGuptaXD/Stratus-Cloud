@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Stratus — Cloud Storage</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <div class="app" id="app" data-sidebar="open" data-details="closed">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+      <div class="sidebar-inner">
+        <div class="side-head">
+          <div class="brand"><span class="logo" id="logo"></span><span>Stratus</span></div>
+          <button class="icon-btn" data-action="toggle-sidebar" id="sidebarClose" aria-label="Hide sidebar"></button>
+        </div>
+        <nav class="side-nav" id="sideNav" aria-label="Library"></nav>
+        <div class="side-section"><span>Folders</span></div>
+        <div class="tree" id="sideTree" role="tree" aria-label="Folders"></div>
+        <div class="side-foot" id="sideStorage"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar" id="toolbar">
+        <button class="icon-btn" data-action="toggle-sidebar" id="sidebarOpen" aria-label="Show sidebar"></button>
+        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+        <div class="grow"></div>
+        <div class="search" id="searchBox">
+          <span class="search-icon" id="searchIcon"></span>
+          <input id="search" type="text" role="searchbox" placeholder="Search files" autocomplete="off" spellcheck="false" aria-label="Search files" />
+          <kbd id="searchHint"></kbd>
+          <button class="icon-btn sm search-clear" id="searchClear" aria-label="Clear search" hidden></button>
+        </div>
+        <button class="btn" id="btnNewFolder" data-action="new-folder"></button>
+        <button class="btn" id="btnMonitor" data-action="monitor"></button>
+        <button class="btn btn-primary" id="btnUpload" data-action="upload"></button>
+        <button class="icon-btn" id="btnDetails" data-action="toggle-details" aria-label="Toggle details"></button>
+      </header>
+
+      <div class="content-row">
+        <section class="browser" id="browser" aria-label="Files">
+          <div class="browser-head" id="browserHead"></div>
+          <div class="scroll" id="scroll" tabindex="0"></div>
+          <div class="dropzone" id="dropzone"><span id="dropLabel"></span></div>
+          <div class="selbar" id="selbar" aria-live="polite"></div>
+        </section>
+        <aside class="details" id="details" aria-label="Details"><div class="details-inner" id="detailsInner"></div></aside>
+      </div>
+    </main>
+    <div class="panel-scrim" id="panelScrim"></div>
+  </div>
+
+  <div id="overlays"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="transfers" id="transfers" aria-live="polite"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

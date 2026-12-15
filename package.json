@@ -1,0 +1,55 @@
+{
+  "name": "stratus",
+  "productName": "Stratus",
+  "version": "1.0.0",
+  "description": "Stratus cloud storage for Telegram",
+  "author": "Stratus",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "build": "esbuild main/main.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/main.js --external:electron --external:teleproto --external:teleproto/*",
+    "start": "npm run build && electron .",
+    "test": "node test/run.mjs",
+    "dist": "npm run typecheck && npm run build && electron-builder --win portable zip --x64",
+    "setup": "npm run dist && makensis build/installer.nsi"
+  },
+  "dependencies": {
+    "teleproto": "1.237.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/yazl": "^3.3.1",
+    "chokidar": "6.0.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.66.0",
+    "typescript": "7.0.2",
+    "yazl": "^3.3.1"
+  },
+  "build": {
+    "appId": "local.stratus.app",
+    "productName": "Stratus",
+    "files": [
+      "dist/main.js",
+      "main/preload.cjs",
+      "renderer/**",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Stratus-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Stratus-x64.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}
